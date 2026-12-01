@@ -1,0 +1,86 @@
+:root {
+  --navy: #0f3a6b;
+  --label: #244a70;
+  --primary: #166ec7;
+  --error: #d93025;
+  --tile: #e3eefb;
+  --input-border: #d5dbe4;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Poppins", system-ui, sans-serif; color: var(--label); }
+
+/* Card sits 181/1440 from the left on desktop, centered on small screens */
+.auth {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 24px 16px; background: #fff center / cover no-repeat; background-position: 70% center;
+}
+@media (min-width: 900px) { .auth { justify-content: flex-start; padding-left: 12.57vw; } }
+
+.card {
+  width: 100%; max-width: 539px; padding: 40px; border-radius: 24px;
+  display: flex; flex-direction: column;
+  background: linear-gradient(139.09deg, rgba(246, 251, 255, .91) 10.71%, rgba(223, 238, 255, .8) 82.14%);
+  border: 1px solid #ffffffbf; backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
+  box-shadow: 0 16px 48px #06131629, inset 0 1px 0 #ffffff8c;
+  animation: fade 200ms ease-out;
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+h1 { margin: 0; font-size: 32px; font-weight: 500; line-height: 48px; color: var(--navy); }
+.sub { margin: 0; font-size: 16px; line-height: 24px; color: var(--label); }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.head--stack { display: flex; flex-direction: column; gap: 4px; }
+
+.tile { background: var(--tile); border-radius: 12px; display: grid; place-items: center; flex: none; }
+.tile--sm { width: 48px; height: 48px; } .tile--sm img { width: 28px; }
+.tile--lg { width: 64px; height: 64px; border-radius: 16px; } .tile--lg img { width: 38px; }
+
+.form { display: flex; flex-direction: column; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field__row { display: flex; justify-content: space-between; align-items: center; }
+.field label { font-size: 16px; line-height: 27px; color: var(--label); }
+.field input {
+  height: 56px; padding: 0 16px; border-radius: 12px; font: inherit; font-size: 16px; color: var(--navy);
+  background: #ffffffb3; border: 1px solid var(--input-border); outline: none;
+  transition: border-color 120ms, box-shadow 120ms;
+}
+.field input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px #166ec733; }
+.field input.has-error { border-color: var(--error); }
+.field input.has-error:focus { box-shadow: 0 0 0 3px #d9302533; }
+.field__error { margin: 0; font-size: 13px; line-height: 18px; color: var(--error); }
+.toggle {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px; border: 0; background: none;
+  font: inherit; font-size: 14px; color: var(--label); cursor: pointer; border-radius: 6px;
+}
+
+.btn {
+  height: 56px; border-radius: 32px; border: 1px solid #ffffff38; background: var(--primary); color: #fff;
+  font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; box-shadow: 0 4px 12px #06262b29;
+  transition: filter 120ms;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.07); }
+.btn:disabled { opacity: .7; cursor: progress; }
+.form > .btn { margin-top: 8px; }
+
+.row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+.check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--navy); margin: 0; }
+.link, .foot a { color: var(--primary); font-weight: 500; text-decoration: none; }
+.foot { margin: 0; font-size: 16px; }
+.foot a { text-decoration: underline; }
+
+.roles { display: flex; flex-direction: column; gap: 16px; }
+.role {
+  display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 16px; text-decoration: none;
+  background: #ffffff94; border: 1px solid #166ec73d; transition: background 200ms ease-out;
+}
+.role:hover { background: #ffffffcc; }
+.role__body { display: flex; flex-direction: column; gap: 4px; }
+.role__title { font-size: 20px; font-weight: 500; color: var(--navy); }
+.role__text { font-size: 14px; color: var(--label); }
+.role__cta { font-size: 14px; font-weight: 500; color: var(--primary); }
+
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.field input:focus-visible { outline: none; }
+@media (max-width: 480px) { .card { padding: 24px; } h1 { font-size: 28px; } }
+@media (prefers-reduced-motion: reduce) { .card { animation: none; } * { transition: none !important; } }
