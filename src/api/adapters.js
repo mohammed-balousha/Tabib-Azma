@@ -33,7 +33,16 @@ export const listOf = (r, depth = 0) => {
   }
   return Object.values(r).find(Array.isArray) ?? [];
 };
-export const specOption = (s) => ({ value: s.id, label: s.name ?? s.title ?? s.name_en ?? String(s.id) });
+// Picks a readable label from whatever field the backend uses for the specialty name.
+const labelOf = (o) => {
+  if (!o || typeof o !== "object") return o == null ? "" : String(o);
+  for (const k of ["name", "title", "name_ar", "name_en", "label", "specialty", "specialty_name", "specialization", "text"]) {
+    if (typeof o[k] === "string" && o[k].trim()) return o[k];
+  }
+  const first = Object.entries(o).find(([k, v]) => k !== "id" && typeof v === "string" && v.trim() && !/(_at|_id)$/.test(k));
+  return first ? first[1] : "";
+};
+export const specOption = (s) => ({ value: s.id, label: labelOf(s) || `#${s.id}` });
 
 export const buildRegister = (role, v) => {
   const base = { name: v.name.trim(), phone: cleanPhone(v.phone), password: v.password, password_confirmation: v.password };
@@ -51,7 +60,7 @@ const dayLabel = (date) => fmtDay(new Date(`${date}T00:00`));
 const drName = (n = "") => (!n ? "" : /^dr\.?\s/i.test(n) ? n : `Dr. ${n}`);
 const specOf = (d) => {
   const s = d?.specialty;
-  if (s && typeof s === "object") return s.name ?? s.title ?? "";
+  if (s && typeof s === "object") return labelOf(s);
   return s ?? d?.specialty_name ?? "";
 };
 const statusOf = (s = "") => {
@@ -77,7 +86,7 @@ export const toDoctor = (d) => {
   const ns = d.next_slot ?? d.nextSlot;
   const p = ns ? parseSlot(ns) : null;
   return {
-    id: d.id,
+    id: d.user_id ?? d.id,
     name: drName(d.name ?? d.user?.name ?? d.full_name ?? ""),
     specialty: specOf(d),
     fee: d.fee ?? d.consultation_fee ?? d.price ?? 0,
@@ -166,7 +175,7 @@ export const buildVerification = (approve) => ({ status: approve ? "approved" : 
 export const buildBlock = (blocked) => ({ is_blocked: blocked });
 export const slotMinutes = (s) => (s.start && s.end ? toMin(s.end) - toMin(s.start) : 0);
 export const toPendingDoctor = (d) => ({
-  id: d.id,
+  id: d.user_id ?? d.id,
   name: drName(d.name ?? d.user?.name ?? ""),
   phone: d.phone ?? d.user?.phone ?? "",
   specialty: specOf(d),

@@ -10,7 +10,7 @@ import { fmtDay } from "../../utils.js";
 
 export default function SlotsPage() {
   const { user } = useAuth();
-  const doctorId = user?.doctor?.id ?? user?.doctor_id ?? user?.id;
+  const doctorId = user?.id; // the API's {doctorId} is the user id
   const list = useFetch(`/doctors/${doctorId}/slots`, [doctorId], (r) => listOf(r).map(parseSlot).filter((s) => s.date && s.start), true);
   const [del, setDel] = useState(null);
   const [msg, setMsg] = useState("");
